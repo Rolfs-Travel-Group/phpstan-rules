@@ -40,6 +40,32 @@ Each rule's errors carry an identifier (`rolfsbuss.…`), so you can ignore or b
 
 ## Rules
 
+### noMatchOnBooleanLiteral
+
+*Added 2026-09-11.* Identifier: `rolfsbuss.matchOnBooleanLiteral`.
+
+Reports `match (true)` and `match (false)`. A `match` reads as one value compared against a list of candidates; on a
+boolean literal its arms are unrelated conditions checked top to bottom, where the first true one wins. That is an
+if/elseif ladder written as a `match`, the same objection as `switch (true)`.
+
+```php
+// reported
+$label = match (true) {
+    $age < 18 => 'child',
+    $age >= 65 => 'senior',
+    default => 'adult',
+};
+
+// instead
+if ($age < 18) {
+    $label = 'child';
+} elseif ($age >= 65) {
+    $label = 'senior';
+} else {
+    $label = 'adult';
+}
+```
+
 ## Develop
 
 ```sh

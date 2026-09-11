@@ -6,7 +6,18 @@
 # see README.md.
 
 parameters:
-	rolfsbuss: []
+	rolfsbuss:
+		noMatchOnBooleanLiteral: true
 
 parametersSchema:
-	rolfsbuss: structure([])
+	rolfsbuss: structure([
+		noMatchOnBooleanLiteral: bool(),
+	])
+
+conditionalTags:
+	RolfsTravelGroup\PhpStanRules\Rules\NoMatchOnBooleanLiteralRule:
+		phpstan.rules.rule: %rolfsbuss.noMatchOnBooleanLiteral%
+
+services:
+	-
+		class: RolfsTravelGroup\PhpStanRules\Rules\NoMatchOnBooleanLiteralRule
