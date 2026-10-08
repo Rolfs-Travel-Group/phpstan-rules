@@ -66,6 +66,49 @@ if ($age < 18) {
 }
 ```
 
+### sqlHeredoc and sqlQueryArgument
+
+*Added 2026-10-08.* Identifiers: `rolfsbuss.sqlCStyleOperator`, `rolfsbuss.sqlKeywordCase`,
+`rolfsbuss.sqlMultilineString`.
+
+A lint for MySQL in PHP strings. It reports:
+
+- **C-style operators:** `&&` should be `AND`, `||` should be `OR`, `!=` should be `<>`, and `!` should be `NOT`.
+- **Lowercase keywords:** a MySQL reserved word (`select`, `where`, `and`) must be uppercase. Non-reserved keywords
+  that double as column names, such as `date` or `status`, are left alone.
+- **Multiline quoted SQL:** a `'…'` or `"…"` string that spans several source lines should be a `<<<SQL_BLOCK` heredoc.
+  A one-line string is fine, also when concatenated over several lines.
+
+It is a small tokenizer, not a parser: quoted values, backticked names and comments are skipped, and a word after
+`.`, `@` or `:` (`t.select`, `@var`, `:limit`) is a name, not a keyword.
+
+**sqlHeredoc** lints every heredoc or nowdoc labelled `SQL` or `SQL_BLOCK`, wherever it is.
+
+**sqlQueryArgument** lints the SQL that reaches a query method as its first argument, using every constant string
+PHPStan can work out for it, so concatenations and class constants count. The query methods are Laravel's
+`DB::`/connection methods (`select`, `statement`, …), the query builder's `*Raw()` methods and `new Expression()`.
+Laravel is only named, never loaded, so the rule works without it. Add your own query classes with
+`sqlQueryMethods`; a subclass counts too:
+
+```neon
+parameters:
+    rolfsbuss:
+        sqlQueryMethods:
+            App\Database\Connection: [query, selectAll]
+```
+
+```php
+// reported
+$db->query('select id from trips where a = 1 && b = 2');
+
+// fine
+$db->query(<<<SQL_BLOCK
+    SELECT id
+    FROM trips
+    WHERE a = 1 AND b = 2
+    SQL_BLOCK);
+```
+
 ## Develop
 
 ```sh

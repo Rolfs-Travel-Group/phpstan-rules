@@ -8,16 +8,44 @@
 parameters:
 	rolfsbuss:
 		noMatchOnBooleanLiteral: true
+		sqlHeredoc: true
+		sqlQueryArgument: true
+		sqlQueryMethods: []
 
 parametersSchema:
 	rolfsbuss: structure([
 		noMatchOnBooleanLiteral: bool(),
+		sqlHeredoc: bool(),
+		sqlQueryArgument: bool(),
+		sqlQueryMethods: arrayOf(listOf(string()), string()),
 	])
 
 conditionalTags:
 	RolfsTravelGroup\PhpStanRules\Rules\NoMatchOnBooleanLiteralRule:
 		phpstan.rules.rule: %rolfsbuss.noMatchOnBooleanLiteral%
+	RolfsTravelGroup\PhpStanRules\Rules\SqlHeredocRule:
+		phpstan.rules.rule: %rolfsbuss.sqlHeredoc%
+	RolfsTravelGroup\PhpStanRules\Rules\SqlQueryArgumentRule:
+		phpstan.rules.rule: %rolfsbuss.sqlQueryArgument%
+	RolfsTravelGroup\PhpStanRules\Collectors\MultilineStringCollector:
+		phpstan.collector: %rolfsbuss.sqlQueryArgument%
+	RolfsTravelGroup\PhpStanRules\Collectors\SqlHeredocCollector:
+		phpstan.collector: %rolfsbuss.sqlQueryArgument%
+	RolfsTravelGroup\PhpStanRules\Collectors\SqlQueryArgumentCollector:
+		phpstan.collector: %rolfsbuss.sqlQueryArgument%
 
 services:
 	-
 		class: RolfsTravelGroup\PhpStanRules\Rules\NoMatchOnBooleanLiteralRule
+	-
+		class: RolfsTravelGroup\PhpStanRules\Rules\SqlHeredocRule
+	-
+		class: RolfsTravelGroup\PhpStanRules\Rules\SqlQueryArgumentRule
+	-
+		class: RolfsTravelGroup\PhpStanRules\Collectors\MultilineStringCollector
+	-
+		class: RolfsTravelGroup\PhpStanRules\Collectors\SqlHeredocCollector
+	-
+		class: RolfsTravelGroup\PhpStanRules\Collectors\SqlQueryArgumentCollector
+		arguments:
+			extraQueryMethods: %rolfsbuss.sqlQueryMethods%
