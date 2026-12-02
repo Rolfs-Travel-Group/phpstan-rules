@@ -8,6 +8,10 @@
 parameters:
 	rolfsbuss:
 		noMatchOnBooleanLiteral: true
+		testOnlyParameter: true
+		testOnlyAttribute: RolfsTravelGroup\PhpStanRules\Attributes\TestOnly
+		testPaths:
+			- %currentWorkingDirectory%/tests
 		sqlHeredoc: true
 		sqlQueryArgument: true
 		sqlQueryMethods: []
@@ -15,6 +19,9 @@ parameters:
 parametersSchema:
 	rolfsbuss: structure([
 		noMatchOnBooleanLiteral: bool(),
+		testOnlyParameter: bool(),
+		testOnlyAttribute: string(),
+		testPaths: listOf(string()),
 		sqlHeredoc: bool(),
 		sqlQueryArgument: bool(),
 		sqlQueryMethods: arrayOf(listOf(string()), string()),
@@ -23,6 +30,8 @@ parametersSchema:
 conditionalTags:
 	RolfsTravelGroup\PhpStanRules\Rules\NoMatchOnBooleanLiteralRule:
 		phpstan.rules.rule: %rolfsbuss.noMatchOnBooleanLiteral%
+	RolfsTravelGroup\PhpStanRules\Rules\TestOnlyParameterRule:
+		phpstan.rules.rule: %rolfsbuss.testOnlyParameter%
 	RolfsTravelGroup\PhpStanRules\Rules\SqlHeredocRule:
 		phpstan.rules.rule: %rolfsbuss.sqlHeredoc%
 	RolfsTravelGroup\PhpStanRules\Rules\SqlQueryArgumentRule:
@@ -37,6 +46,11 @@ conditionalTags:
 services:
 	-
 		class: RolfsTravelGroup\PhpStanRules\Rules\NoMatchOnBooleanLiteralRule
+	-
+		class: RolfsTravelGroup\PhpStanRules\Rules\TestOnlyParameterRule
+		arguments:
+			attribute: %rolfsbuss.testOnlyAttribute%
+			testPaths: %rolfsbuss.testPaths%
 	-
 		class: RolfsTravelGroup\PhpStanRules\Rules\SqlHeredocRule
 	-

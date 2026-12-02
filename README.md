@@ -109,6 +109,37 @@ $db->query(<<<SQL_BLOCK
     SQL_BLOCK);
 ```
 
+### testOnlyParameter
+
+*Added 2026-12-02.* Identifier: `rolfsbuss.testOnlyParameter`.
+
+Reports a call outside the test directories that passes an argument to a parameter marked `#[TestOnly]`, by position,
+by name or through an unpacked `...$args`. Use it for an override that only tests should set, such as a `$now` that
+pins the clock: production code leaves it out and gets the default.
+
+```php
+use RolfsTravelGroup\PhpStanRules\Attributes\TestOnly;
+
+final class Invoice
+{
+    public function isOverdue(#[TestOnly] ?DateTimeImmutable $now = null): bool
+    {
+        // ...
+    }
+}
+
+$invoice->isOverdue();                         // fine
+$invoice->isOverdue(new DateTimeImmutable());  // reported outside tests/
+```
+
+A method may pass its own `#[TestOnly]` parameter on, as a plain variable, to another one: only a test can have set
+it. Method calls, static calls and `new` are covered.
+
+`testPaths` lists the directories whose code may pass the parameter (default: `tests/` in the directory PHPStan runs
+from). To use an attribute of your own instead of the package's, set `testOnlyAttribute`. PHP never loads an
+attribute class it isn't asked to instantiate, so production code that uses the package's attribute runs fine where
+the package is only a dev dependency.
+
 ## Develop
 
 ```sh
