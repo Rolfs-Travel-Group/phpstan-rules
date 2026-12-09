@@ -1,0 +1,58 @@
+{
+    "name": "rolfs-travel-group/phpstan-rules",
+    "description": "PHPStan rules: no match (true), test-only parameters, and SQL lint (uppercase keywords, SQL operators, heredocs for multiline SQL).",
+    "type": "phpstan-extension",
+    "license": "MIT",
+    "keywords": [
+        "phpstan",
+        "phpstan-extension",
+        "static analysis",
+        "sql",
+        "rules"
+    ],
+    "require": {
+        "php": ">=8.1",
+        "phpstan/phpstan": "^2.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0 || ^13.0",
+        "rolfs-travel-group/phpcs-standard": "^1.0"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Rolfs-Travel-Group/phpcs-standard.git"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "RolfsTravelGroup\\PhpStanRules\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "RolfsTravelGroup\\PhpStanRules\\Tests\\": "tests/"
+        },
+        "classmap": [
+            "tests/fixtures/"
+        ]
+    },
+    "extra": {
+        "phpstan": {
+            "includes": [
+                "rules.neon"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "lint": "phpcs"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "sort-packages": true
+    }
+}

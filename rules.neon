@@ -1,0 +1,12 @@
+# Loaded by phpstan/extension-installer, or include it yourself:
+#   includes:
+#       - vendor/rolfs-travel-group/phpstan-rules/rules.neon
+#
+# Every rule is on by default. Turn one off, or configure it, under `parameters: rolfsbuss:` in your own config;
+# see README.md.
+
+parameters:
+	rolfsbuss: []
+
+parametersSchema:
+	rolfsbuss: structure([])
