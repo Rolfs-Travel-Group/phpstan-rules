@@ -27,6 +27,10 @@ parametersSchema:
 		sqlQueryMethods: arrayOf(listOf(string()), string()),
 	])
 
+# A relative testPaths entry is read from the directory of the config file that sets it, like PHPStan's own paths.
+expandRelativePaths:
+	- '[parameters][rolfsbuss][testPaths][]'
+
 conditionalTags:
 	RolfsTravelGroup\PhpStanRules\Rules\NoMatchOnBooleanLiteralRule:
 		phpstan.rules.rule: %rolfsbuss.noMatchOnBooleanLiteral%
