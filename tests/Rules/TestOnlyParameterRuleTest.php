@@ -63,4 +63,23 @@ final class TestOnlyParameterRuleTest extends RuleTestCase
             [],
         );
     }
+
+    public function testARelativeTestPathIsReadFromTheConfigFileThatSetsIt(): void
+    {
+        /** @var array{testPaths: list<string>} $settings */
+        $settings = self::getContainer()->getParameter('rolfsbuss');
+
+        self::assertContains(
+            dirname(__DIR__) . '/fixtures/TestOnlyParameter',
+            $settings['testPaths'],
+        );
+    }
+
+    /** @return list<string> */
+    public static function getAdditionalConfigFiles(): array
+    {
+        return [
+            dirname(__DIR__) . '/fixtures/TestOnlyParameter/config/relative-test-path.neon',
+        ];
+    }
 }

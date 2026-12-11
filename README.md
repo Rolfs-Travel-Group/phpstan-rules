@@ -136,9 +136,10 @@ A method may pass its own `#[TestOnly]` parameter on, as a plain variable, to an
 it. Method calls, static calls and `new` are covered.
 
 `testPaths` lists the directories whose code may pass the parameter (default: `tests/` in the directory PHPStan runs
-from). To use an attribute of your own instead of the package's, set `testOnlyAttribute`. PHP never loads an
-attribute class it isn't asked to instantiate, so production code that uses the package's attribute runs fine where
-the package is only a dev dependency.
+from). A relative entry is read from the directory of the config file that sets it, like PHPStan's own `paths`. To
+use an attribute of your own instead of the package's, set `testOnlyAttribute`. PHP never loads an attribute class it
+isn't asked to instantiate, so production code that uses the package's attribute runs fine where the package is only a
+dev dependency.
 
 ## Develop
 
